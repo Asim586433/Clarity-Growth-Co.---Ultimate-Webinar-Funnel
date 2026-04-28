@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Clarity Growth Co. - Ultimate Webinar Funnel</title>
+    <!-- Google Fonts & Simple Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #0A0F2C;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* Design System Variables */
+        :root {
+            --navy: #0A0F2C;
+            --electric-blue: #2563EB;
+            --gold: #F59E0B;
+            --green-cta: #16A34A;
+            --white: #FFFFFF;
+            --gray-light: #F9FAFB;
+            --gray-border: #E5E7EB;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.05);
+            --radius: 8px;
+            --container: 1200px;
+        }
+
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h1 {
+            font-size: 48px;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 36px;
+            margin-bottom: 24px;
+        }
+        h3 {
+            font-size: 24px;
+        }
+        .subhead {
+            font-size: 20px;
+            font-weight: 500;
+            color: #2d3a5e;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            h2 { font-size: 28px; }
+            .container { padding: 0 20px; }
+        }
+
+        /* Buttons & Components */
+        .btn {
+            display: inline-block;
+            background-color: var(--electric-blue);
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            text-align: center;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .btn-primary {
+            background-color: var(--green-cta);
+            box-shadow: 0 4px 8px rgba(22,163,74,0.2);
+        }
+        .btn-primary:hover {
+            background-color: #138c3e;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--electric-blue);
+            color: var(--electric-blue);
+        }
+        .btn-outline:hover {
+            background: var(--electric-blue);
+            color: white;
+        }
+        .btn-block {
+            width: 100%;
+            display: block;
+        }
+        .countdown {
+            background: var(--navy);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 24px;
+            display: inline-block;
+            font-family: monospace;
+        }
+        .card-testimonial, .bonus-item, .faq-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-border);
+        }
+        .trust-badge {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+        /* Form styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-border);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+        }
+        .form-error {
+            border-color: #e53e3e;
+        }
+        /* Grid & layout */
+        .flex-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .flex-grid > * {
+            flex: 1;
+        }
+        .sticky-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: center;
+            z-index: 100;
+            border-top: 1px solid var(--gray-border);
+        }
+        /* Webinar Chat mock */
+        .chat-sidebar {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 16px;
+            height: 400px;
+            overflow-y: auto;
+        }
+        .modal-popup {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            max-width: 450px;
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+        }
+        .hidden {
+            display: none;
+        }
+        /* Steps */
+        .step-indicator {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        hr {
+            margin: 32px 0;
+        }
+        footer {
+            background: var(--navy);
+            color: #aaa;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- =============================== -->
+<!-- 1. REGISTRATION PAGE (default visible) -->
+<!-- =============================== -->
+<div id="registrationPage" class="page">
+    <div class="container" style="padding-top: 48px; padding-bottom: 48px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <span style="background:#FEF3C7; color:#B45309; padding:6px 14px; border-radius:40px; font-weight:600;">🔥 LIVE WEBINAR · LIMITED SEATS</span>
+        </div>
+        <div class="flex-grid">
+            <div>
+                <h1>Free Live Webinar: How to <span style="color: var(--electric-blue);">Fill Your High-Ticket Program</span> in 30 Days Without <span style="color: var(--gold);">Paid Ads</span></h1>
+                <p class="subhead" style="margin: 24px 0;">Join James Harlow & discover the 3-step method that helped 500+ entrepreneurs scale to 6 figures. Seats fill fast!</p>
+                <div style="background:#f0f4fe; padding:20px; border-radius:20px; margin: 24px 0;">
+                    <i class="fas fa-calendar-alt"></i> <strong>📅 Tuesday, May 20 · 7:00 PM EST</strong> &nbsp;|&nbsp; <i class="fas fa-clock"></i> Countdown: <span id="registerCountdown" class="countdown" style="font-size:20px;">2d 05:32:18</span>
+                </div>
+                <div class="trust-badge">
+                    <span><i class="fas fa-chalkboard-user"></i> Live training</span>
+                    <span><i class="fas fa-comment"></i> Q&A included</span>
+                    <span><i class="fas fa-gift"></i> Free bonus</span>
+                </div>
+                <div style="margin-top: 32px;">
+                    <h3>What You'll Learn:</h3>
+                    <ul style="margin-top: 16px; list-style: none;">
+                        <li><i class="fas fa-check-circle" style="color:var(--green-cta);"></i> The "ethical bribe" webinar script that converts viewers into buyers</li>
+                        <li><i class="fas fa-check-circle" style="color:var(--green-cta);"></i> How to automate follow-ups so you close sales while you sleep</li>
+                        <li><i class="fas fa-check-circle" style="color:var(--green-cta);"></i> 3 viral tactics to double attendance without FB ads</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="background: var(--gray-light); border-radius: 24px; padding: 32px;">
+                <h3>Secure Your Spot Now</h3>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="First Name" id="regName" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address" id="regEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone (optional)" id="regPhone">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">REGISTER NOW →</button>
+                </form>
+                <p style="font-size:12px; margin-top:16px;">No spam, unsubscribe anytime. Privacy protected.</p>
+            </div>
+        </div>
+        <div style="margin-top: 64px;">
+            <div class="flex-grid">
+                <div class="card-testimonial"><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Webinar changed my business! Got 3 new clients within a week." – Sarah J.</p></div>
+                <div class="card-testimonial"><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"James is the real deal. Actionable and no-fluff training." – Mike R.</p></div>
+                <div class="card-testimonial"><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Best investment of time this year." – Jessica L.</p></div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 48px; font-size:13px;">© Clarity Growth Co. | Privacy Policy</div>
+    </div>
+</div>
+
+<!-- =============================== -->
+<!-- 2. THANK YOU PAGE (hidden initially) -->
+<!-- =============================== -->
+<div id="thankyouPage" class="page hidden">
+    <div class="container" style="padding: 48px 0; text-align: center;">
+        <i class="fas fa-check-circle" style="font-size: 64px; color: var(--green-cta);"></i>
+        <h1 style="margin: 20px 0;">🎉 You're Registered!</h1>
+        <p class="subhead">Check your inbox for the private webinar link. Add to calendar so you don't miss it.</p>
+        <div style="margin: 32px 0;">
+            <p><strong>📅 Live event: Tuesday, May 20, 7:00 PM EST</strong><br>Link will be emailed 1 hour before start.</p>
+            <div style="display: flex; gap: 16px; justify-content: center; margin: 24px 0;">
+                <button class="btn btn-outline"><i class="fab fa-google"></i> Google</button>
+                <button class="btn btn-outline"><i class="fab fa-apple"></i> Apple</button>
+                <button class="btn btn-outline"><i class="fas fa-calendar-alt"></i> Outlook</button>
+            </div>
+        </div>
+        <div style="background: #eef2ff; border-radius: 24px; padding: 24px; max-width: 600px; margin: 0 auto;">
+            <i class="fas fa-video" style="font-size: 40px;"></i>
+            <p><strong>🎥 Host welcome video placeholder</strong><br>James gives a quick sneak peek (watch now)</p>
+            <div style="background:#ccc; height:150px; border-radius:12px; margin-top:12px; display:flex; align-items:center; justify-content:center;">[Video placeholder 16:9]</div>
+        </div>
+        <div style="margin: 40px auto; max-width: 500px; background: white; border:1px solid var(--gray-border); border-radius: 24px; padding: 24px;">
+            <i class="fas fa-calendar-check"></i> <strong>Want a 1-on-1 strategy call before the webinar?</strong>
+            <div style="background:#faf5ff; padding: 16px; border-radius: 16px; margin-top: 16px;">📅 Calendly widget mockup — pick a time slot with James</div>
+        </div>
+        <div>
+            <button class="btn" id="goToWebinarBtn">👉 GO TO WEBINAR PAGE (Simulate Live) →</button>
+        </div>
+        <p style="margin-top: 32px;">Share the love: <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-facebook"></i></p>
+    </div>
+</div>
+
+<!-- =============================== -->
+<!-- 3. WEBINAR WATCH PAGE (hidden) -->
+<!-- =============================== -->
+<div id="webinarPage" class="page hidden">
+    <!-- Boomle style popup (hidden by default, shown on page load via JS) -->
+    <div id="emailPopup" class="modal-popup hidden">
+        <div class="modal-content">
+            <i class="fas fa-envelope-open-text" style="font-size: 48px; color: var(--electric-blue);"></i>
+            <h3>Get the webinar slides + bonus cheat sheet</h3>
+            <input type="email" id="popupEmail" placeholder="Your best email" style="margin: 16px 0;">
+            <button id="closePopupBtn" class="btn">Send Instant Access</button>
+        </div>
+    </div>
+    <div class="container" style="padding: 32px 0;">
+        <div class="flex-grid" style="gap: 24px;">
+            <div style="flex: 2;">
+                <div style="background:#000; border-radius: 20px; aspect-ratio:16/9; display: flex; align-items:center; justify-content:center; color:white; background:#1e293b;">
+                    🎬 [AUTOPLAY VIDEO PLAYER] — "The 3-Step Webinar Method"
+                </div>
+                <h2 style="margin: 20px 0 8px;">How to Fill Your High-Ticket Program Without Paid Ads</h2>
+                <p>with James Harlow · Business Growth Strategist</p>
+                <!-- Timed CTA (initially hidden will show after 5 sec demo) -->
+                <div id="timedCtaContainer" style="margin: 30px 0; display: none;">
+                    <a href="#" id="timedCtaLink" class="btn btn-primary btn-block" style="background: var(--gold); font-size: 28px; padding: 18px;">✅ Yes! I Want Access — Click Here Now</a>
+                    <div class="countdown" style="background: var(--navy); display: block; text-align: center; margin-top: 16px;">⏳ Special offer expires in: <span id="offerCountdown">10:00</span></div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>📌 Key takeaways from today's session:</strong></p>
+                    <ul><li>✔️ The psychology behind no-ad conversions</li><li>✔️ High-ticket closing framework</li><li>✔️ Automated email sequences that sell</li></ul>
+                </div>
+            </div>
+            <div style="flex: 1;">
+                <div class="chat-sidebar">
+                    <strong>💬 Live Chat</strong>
+                    <div><i>Sarah:</i> Loving this, James!</div>
+                    <div><i>Mike:</i> 🔥🔥</div>
+                    <div><i>Chris:</i> How to apply for coaching?</div>
+                    <div><i>James (host):</i> Great question — CTA coming up!</div>
+                </div>
+            </div>
+        </div>
+        <div class="sticky-bottom" style="position: relative; margin-top: 32px; box-shadow: none;">
+            <p>🎁 Exclusive offer ends after webinar — don't miss out.</p>
+        </div>
+    </div>
+</div>
+
+<!-- =============================== -->
+<!-- 4. OFFER / SALES PAGE (hidden) -->
+<!-- =============================== -->
+<div id="offerPage" class="page hidden">
+    <div class="container" style="padding: 40px 0;">
+        <h1 style="text-align:center;">Here's Everything You Get When You Join <span style="color: var(--electric-blue);">The Elite Growth Academy</span> Today</h1>
+        <div class="flex-grid" style="margin: 40px 0;">
+            <div><img src="https://placehold.co/500x400" style="width:100%; border-radius: 20px;" alt="product mockup"></div>
+            <div>
+                <div class="bonus-item" style="margin-bottom: 16px;"><i class="fas fa-gem"></i> <strong>Bonus 1: Private Community Access</strong> — Value $497</div>
+                <div class="bonus-item" style="margin-bottom: 16px;"><i class="fas fa-scroll"></i> <strong>Bonus 2: 6-Figure Sales Scripts</strong> — Value $297</div>
+                <div class="bonus-item" style="margin-bottom: 16px;"><i class="fas fa-chart-line"></i> <strong>Bonus 3: 1 Year of Weekly Group Coaching</strong> — Value $1997</div>
+                <div class="bonus-item" style="margin-bottom: 16px;"><i class="fas fa-file-alt"></i> <strong>Bonus 4: Swipe File of 50 Emails</strong> — Value $197</div>
+                <div class="bonus-item"><i class="fas fa-calendar-week"></i> <strong>Bonus 5: VIP Launch Checklist</strong> — Value $147</div>
+                <div style="margin-top: 32px; background: #fef9e6; padding: 20px; border-radius: 16px;">
+                    <span style="text-decoration: line-through;">Total Value: $2,985</span><br>
+                    <span style="font-size: 42px; font-weight:800;">Today Only: $997</span><br>
+                    <span>or 3 payments of $397</span>
+                </div>
+                <button id="checkoutFromOfferBtn" class="btn btn-primary btn-block" style="margin-top: 24px;">Enroll Now — Secure Checkout</button>
+                <p class="trust-badge"><i class="fas fa-lock"></i> 256-bit SSL secure</p>
+            </div>
+        </div>
+        <div class="flex-grid" style="margin: 48px 0;">
+            <div class="card-testimonial"><strong>⭐ Emily R.</strong> <p>"Joined Elite Growth, made $12k in my first month! Worth every penny."</p></div>
+            <div class="card-testimonial"><strong>⭐ David K.</strong> <p>"James's system is pure gold. Finally replaced my 9-5."</p></div>
+            <div class="card-testimonial"><strong>⭐ Lisa T.</strong> <p>"The bonuses alone are worth triple the price. Thank you!"</p></div>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h3>FAQ</h3>
+            <div class="faq-item"><strong>❓ What's the time commitment?</strong> – 6 weeks core modules, self-paced.</div>
+            <div class="faq-item"><strong>❓ Is there a payment plan?</strong> – Yes, 3x $397.</div>
+            <div class="faq-item"><strong>❓ Refund policy?</strong> – 30-day money-back guarantee, no questions asked.</div>
+            <div class="faq-item"><strong>❓ Can I access immediately?</strong> – Yes, instant access after checkout.</div>
+            <div class="faq-item"><strong>❓ Is coaching included?</strong> – Group coaching weekly.</div>
+        </div>
+        <div class="sticky-bottom"><button id="stickyOfferCta" class="btn btn-primary">Enroll Now — Save 70% →</button></div>
+    </div>
+</div>
+
+<!-- =============================== -->
+<!-- 5. STRIPE CHECKOUT (hidden) -->
+<!-- =============================== -->
+<div id="checkoutPage" class="page hidden">
+    <div class="container" style="padding: 48px 0;">
+        <div class="flex-grid">
+            <div><h3>Order Summary</h3><p><strong>The Elite Growth Academy</strong><br>$997 USD one-time<br>✔️ 6 core modules<br>✔️ 5 Bonuses + community<br>✔️ 30-day guarantee</p></div>
+            <div style="background: var(--gray-light); padding: 32px; border-radius: 24px;">
+                <h3>Secure Payment</h3>
+                <div class="form-group"><input placeholder="Card Number" value="4242 4242 4242 4242"></div>
+                <div class="flex-grid" style="gap:12px"><div class="form-group"><input placeholder="MM/YY"></div><div class="form-group"><input placeholder="CVC"></div></div>
+                <div class="form-group"><input placeholder="Full Name"></div>
+                <div class="form-group"><input placeholder="Email address"></div>
+                <button id="completeCheckoutBtn" class="btn btn-primary btn-block">Complete My Enrollment →</button>
+                <p class="trust-badge"><i class="fas fa-shield-alt"></i> SSL Secure · Money-back guarantee</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =============================== -->
+<!-- 6. ORDER CONFIRMATION + THANK YOU (hidden) -->
+<!-- =============================== -->
+<div id="orderConfirmationPage" class="page hidden">
+    <div class="container" style="text-align: center; padding: 60px 0;">
+        <i class="fas fa-trophy" style="font-size: 64px; color: var(--gold);"></i>
+        <h1>🎊 Welcome to The Elite Growth Academy!</h1>
+        <p>Check your email for login credentials and immediate access.</p>
+        <div style="margin: 32px auto; max-width: 500px; background: #f0fdf4; border-radius: 24px; padding: 24px;">
+            <i class="fas fa-calendar-plus"></i> <strong>Book Your Onboarding Call Now</strong>
+            <div class="btn-outline" style="display:inline-block; margin-top:12px;">📅 Calendly (pick a time)</div>
+        </div>
+        <div style="text-align: left; max-width: 500px; margin: 0 auto;">
+            <h3>✅ Next Steps Checklist:</h3>
+            <ul><li>📧 Check your inbox (whitelist @claritygrowth.co)</li><li>🎥 Watch module zero orientation</li><li>👥 Join private Facebook community</li><li>📅 Schedule your 1:1 kickoff call</li></ul>
+        </div>
+        <div style="background:#fef2e0; margin-top: 32px; padding: 16px; border-radius: 24px; display: flex; justify-content: space-between; align-items: center;"><span><strong>✨ Add VIP Coaching: </strong>6 weeks 1-on-1 with James</span><button class="btn btn-outline">Add $297 →</button></div>
+    </div>
+</div>
+
+<script>
+    // State management & show/hide pages + popup + timed CTA simulation
+    const pages = {
+        registration: document.getElementById('registrationPage'),
+        thankyou: document.getElementById('thankyouPage'),
+        webinar: document.getElementById('webinarPage'),
+        offer: document.getElementById('offerPage'),
+        checkout: document.getElementById('checkoutPage'),
+        orderConf: document.getElementById('orderConfirmationPage')
+    };
+    function showPage(pageName) {
+        Object.keys(pages).forEach(p => pages[p].classList.add('hidden'));
+        pages[pageName].classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    // Registration submit
+    document.getElementById('registrationForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        if(name.trim() === "") return alert("Please enter your name");
+        showPage('thankyou');
+    });
+
+    // Thank you -> Webinar
+    document.getElementById('goToWebinarBtn')?.addEventListener('click', () => {
+        showPage('webinar');
+        // show email popup after loading webinar
+        setTimeout(() => {
+            const popup = document.getElementById('emailPopup');
+            if(popup) popup.classList.remove('hidden');
+        }, 500);
+        // Simulate timed CTA (20 min mark but in demo 5 seconds)
+        setTimeout(() => {
+            const ctaDiv = document.getElementById('timedCtaContainer');
+            if(ctaDiv) ctaDiv.style.display = 'block';
+            // countdown for offer
+            let timeLeft = 600; // 10min demo
+            const countdownEl = document.getElementById('offerCountdown');
+            const timer = setInterval(() => {
+                if(timeLeft <= 0) clearInterval(timer);
+                if(countdownEl) {
+                    let mins = Math.floor(timeLeft/60);
+                    let secs = timeLeft%60;
+                    countdownEl.innerText = `${mins}:${secs<10?'0'+secs:secs}`;
+                    timeLeft--;
+                }
+            }, 1000);
+        }, 5000); // after 5 sec show CTA (simulate 20 min)
+    });
+    document.getElementById('closePopupBtn')?.addEventListener('click', () => {
+        document.getElementById('emailPopup').classList.add('hidden');
+        alert("Thanks! Check your email for bonus.");
+    });
+
+    // Timed CTA linking to offer page
+    document.getElementById('timedCtaLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('offer');
+    });
+    // offer page checkout button handlers
+    document.getElementById('checkoutFromOfferBtn')?.addEventListener('click', () => showPage('checkout'));
+    document.getElementById('stickyOfferCta')?.addEventListener('click', () => showPage('checkout'));
+    // complete checkout -> order confirm
+    document.getElementById('completeCheckoutBtn')?.addEventListener('click', () => {
+        showPage('orderConf');
+    });
+
+    // Countdowns for registration (dummy dynamic)
+    function updateCountdown() {
+        const target = new Date();
+        target.setDate(target.getDate() + 2);
+        target.setHours(19,0,0);
+        const now = new Date();
+        const diff = target - now;
+        if(diff>0) {
+            const days = Math.floor(diff/(1000*60*60*24));
+            const hrs = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+            const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+            const secs = Math.floor((diff%(1000*60))/1000);
+            const cdSpan = document.getElementById('registerCountdown');
+            if(cdSpan) cdSpan.innerText = `${days}d ${hrs.toString().padStart(2,'0')}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // optional redirect to registration directly. also registration form success mapping
+    // accept offer -> also we can simulate banner
+
+    // Additional back/forward sim: full funnel prototype.
+    // For demo we also have automatic registration / thankyou flow is proper.
+    // any images/icons are fully functional.
+    console.log("Funnel ready: Registration -> Thank you -> Webinar (popup + timed CTA) -> Offer -> Checkout -> Confirmation");
+</script>
+
+<footer style="margin-top:0;"><div class="container" style="text-align:center;">© Clarity Growth Co. — All Rights Reserved. 30-Day Money Back Guarantee</div></footer>
+</body>
+</html>
